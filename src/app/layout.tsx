@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
@@ -21,6 +21,13 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#101010",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -56,10 +63,18 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#101010]">
+      <body className="min-h-dvh flex flex-col bg-[#F7F5F0] text-[#101010]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-[#101010] focus:text-[#F7F5F0] focus:border focus:border-[#C6A66B] focus:px-4 focus:py-2.5 focus:text-xs focus:uppercase focus:tracking-[0.2em]"
+        >
+          Skip to main content
+        </a>
         <StoreProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
           <Footer />
           <StoreDrawers />
           <QuickViewModal />

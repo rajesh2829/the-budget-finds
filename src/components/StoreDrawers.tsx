@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -18,6 +18,7 @@ import { useStore } from "@/context/StoreContext";
 import { WATCH_CATALOGUE } from "@/data/catalogue";
 import { formatAed } from "@/lib/business";
 import { WhatsAppConciergeCheckout } from "@/lib/checkout";
+import { useBodyScrollLock } from "@/lib/scrollLock";
 
 export function StoreDrawers() {
   const {
@@ -39,6 +40,17 @@ export function StoreDrawers() {
   } = useStore();
 
   const [query, setQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useBodyScrollLock(isBagOpen || isWishlistOpen || isSearchOpen);
+
+  useEffect(() => {
+    if (!isSearchOpen) return;
+    const id = window.requestAnimationFrame(() => {
+      searchInputRef.current?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [isSearchOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -82,15 +94,15 @@ export function StoreDrawers() {
           onClick={closeBag}
         >
           <div
-            className="w-full max-w-md h-full bg-[#F7F5F0] text-[#101010] flex flex-col justify-between shadow-2xl animate-drawer-in"
+            className="w-full max-w-md h-dvh bg-[#F7F5F0] text-[#101010] flex flex-col justify-between shadow-2xl animate-drawer-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-5 bg-white border-b border-[#E4DFD5] flex items-center justify-between">
+            <div className="px-5 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:py-5 bg-white border-b border-[#E4DFD5] flex items-center justify-between">
               <div>
                 <h2 className="font-serif text-2xl tracking-wide">
                   Shopping Bag
                 </h2>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#929292] mt-0.5">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#666666] mt-0.5">
                   {cartCount} {cartCount === 1 ? "Timepiece" : "Timepieces"}
                 </p>
               </div>
@@ -98,13 +110,13 @@ export function StoreDrawers() {
                 type="button"
                 onClick={closeBag}
                 aria-label="Close shopping bag"
-                className="h-9 w-9 border border-[#E4DFD5] flex items-center justify-center hover:border-[#101010] transition-colors cursor-pointer"
+                className="h-11 w-11 border border-[#E4DFD5] flex items-center justify-center hover:border-[#101010] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-4 tbf-scroll">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3.5 sm:space-y-4 tbf-scroll">
               {cartItems.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                   <ShoppingBag
@@ -114,14 +126,14 @@ export function StoreDrawers() {
                   <h3 className="font-serif text-xl text-[#101010]">
                     Your Bag Is Empty
                   </h3>
-                  <p className="mt-2 text-xs text-[#666666] max-w-xs leading-relaxed">
+                  <p className="mt-2 text-xs text-[#5C5C5C] max-w-xs leading-relaxed">
                     Explore our curated showcase pieces or speak directly with
                     our Dubai showroom concierge.
                   </p>
                   <Link
                     href="/shop"
                     onClick={closeBag}
-                    className="mt-6 px-6 py-3 bg-[#101010] text-[#F7F5F0] text-[10px] uppercase tracking-[0.22em] hover:bg-[#1C1C1C]"
+                    className="mt-6 min-h-[44px] px-6 py-3 bg-[#101010] text-[#F7F5F0] text-[10px] uppercase tracking-[0.22em] inline-flex items-center hover:bg-[#1C1C1C]"
                   >
                     Explore Watches
                   </Link>
@@ -130,7 +142,7 @@ export function StoreDrawers() {
                 cartItems.map(({ product, quantity }) => (
                   <div
                     key={product.id}
-                    className="flex gap-4 bg-white p-3.5 border border-[#E4DFD5]"
+                    className="flex gap-3.5 sm:gap-4 bg-white p-3.5 border border-[#E4DFD5]"
                   >
                     <Link
                       href={`/products/${product.slug}`}
@@ -146,17 +158,17 @@ export function StoreDrawers() {
                       />
                     </Link>
 
-                    <div className="flex-1 flex flex-col justify-between">
+                    <div className="flex-1 flex flex-col justify-between min-w-0">
                       <div className="flex justify-between gap-2">
-                        <div>
+                        <div className="min-w-0">
                           <Link
                             href={`/products/${product.slug}`}
                             onClick={closeBag}
-                            className="font-serif text-base leading-snug hover:text-[#9c7e47]"
+                            className="font-serif text-base leading-snug hover:text-[#856834] line-clamp-2"
                           >
                             {product.name}
                           </Link>
-                          <p className="text-[10px] uppercase tracking-[0.16em] text-[#929292] mt-0.5">
+                          <p className="text-[10px] uppercase tracking-[0.16em] text-[#666666] mt-0.5 truncate">
                             {product.sku} · Demo
                           </p>
                         </div>
@@ -164,13 +176,13 @@ export function StoreDrawers() {
                           type="button"
                           onClick={() => removeFromCart(product.id)}
                           aria-label={`Remove ${product.name}`}
-                          className="text-[#929292] hover:text-[#101010] p-1 cursor-pointer"
+                          className="text-[#666666] hover:text-[#101010] h-10 w-10 -mr-2 -mt-1.5 flex items-center justify-center shrink-0 cursor-pointer"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
 
-                      <div className="flex items-center justify-between mt-3">
+                      <div className="flex items-center justify-between gap-2 mt-3">
                         <div className="flex items-center border border-[#E4DFD5]">
                           <button
                             type="button"
@@ -178,7 +190,7 @@ export function StoreDrawers() {
                               updateQuantity(product.id, quantity - 1)
                             }
                             aria-label="Decrease quantity"
-                            className="h-7 w-7 flex items-center justify-center hover:bg-[#F7F5F0] cursor-pointer"
+                            className="h-9 w-9 flex items-center justify-center hover:bg-[#F7F5F0] cursor-pointer"
                           >
                             <Minus className="h-3 w-3" />
                           </button>
@@ -191,13 +203,13 @@ export function StoreDrawers() {
                               updateQuantity(product.id, quantity + 1)
                             }
                             aria-label="Increase quantity"
-                            className="h-7 w-7 flex items-center justify-center hover:bg-[#F7F5F0] cursor-pointer"
+                            className="h-9 w-9 flex items-center justify-center hover:bg-[#F7F5F0] cursor-pointer"
                           >
                             <Plus className="h-3 w-3" />
                           </button>
                         </div>
 
-                        <span className="text-sm font-semibold">
+                        <span className="text-sm font-semibold whitespace-nowrap">
                           {formatAed(product.priceAed * quantity)}
                         </span>
                       </div>
@@ -208,16 +220,16 @@ export function StoreDrawers() {
             </div>
 
             {cartItems.length > 0 && (
-              <div className="p-6 bg-white border-t border-[#E4DFD5] space-y-4">
+              <div className="p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-white border-t border-[#E4DFD5] space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs uppercase tracking-[0.2em] text-[#666666]">
+                  <span className="text-xs uppercase tracking-[0.2em] text-[#5C5C5C]">
                     Estimated Showcase Total
                   </span>
                   <span className="font-serif text-2xl font-medium">
                     {formatAed(subtotalAed)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#7A7A7A] leading-relaxed">
+                <p className="text-[11px] text-[#5C5C5C] leading-relaxed">
                   Online card checkout is disabled until store inventory and
                   payment gateway details are confirmed. Reserve directly via
                   WhatsApp or view full bag.
@@ -227,7 +239,7 @@ export function StoreDrawers() {
                     href={bagWhatsAppHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-11 bg-[#101010] text-[#F7F5F0] text-[11px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 hover:bg-[#1C1C1C] transition-colors"
+                    className="min-h-[46px] bg-[#101010] text-[#F7F5F0] text-[11px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 hover:bg-[#1C1C1C] transition-colors"
                   >
                     <MessageCircle className="h-4 w-4 text-[#C6A66B]" />
                     Confirm via WhatsApp
@@ -235,7 +247,7 @@ export function StoreDrawers() {
                   <Link
                     href="/cart"
                     onClick={closeBag}
-                    className="h-10 border border-[#101010] text-[#101010] text-[10px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 hover:bg-[#F7F5F0] transition-colors"
+                    className="min-h-[44px] border border-[#101010] text-[#101010] text-[10px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 hover:bg-[#F7F5F0] transition-colors"
                   >
                     View Full Bag &amp; Reservation
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -257,15 +269,15 @@ export function StoreDrawers() {
           onClick={closeWishlist}
         >
           <div
-            className="w-full max-w-md h-full bg-[#F7F5F0] text-[#101010] flex flex-col justify-between shadow-2xl animate-drawer-in"
+            className="w-full max-w-md h-dvh bg-[#F7F5F0] text-[#101010] flex flex-col justify-between shadow-2xl animate-drawer-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-5 bg-white border-b border-[#E4DFD5] flex items-center justify-between">
+            <div className="px-5 sm:px-6 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:py-5 bg-white border-b border-[#E4DFD5] flex items-center justify-between">
               <div>
                 <h2 className="font-serif text-2xl tracking-wide">
                   Saved Wishlist
                 </h2>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#929292] mt-0.5">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#666666] mt-0.5">
                   {wishlistProducts.length}{" "}
                   {wishlistProducts.length === 1 ? "Piece Saved" : "Pieces Saved"}
                 </p>
@@ -274,13 +286,13 @@ export function StoreDrawers() {
                 type="button"
                 onClick={closeWishlist}
                 aria-label="Close wishlist"
-                className="h-9 w-9 border border-[#E4DFD5] flex items-center justify-center hover:border-[#101010] cursor-pointer"
+                className="h-11 w-11 border border-[#E4DFD5] flex items-center justify-center hover:border-[#101010] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-4 tbf-scroll">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3.5 sm:space-y-4 tbf-scroll">
               {wishlistProducts.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                   <Heart
@@ -288,7 +300,7 @@ export function StoreDrawers() {
                     strokeWidth={1.2}
                   />
                   <h3 className="font-serif text-xl">No Saved Watches Yet</h3>
-                  <p className="mt-2 text-xs text-[#666666] max-w-xs leading-relaxed">
+                  <p className="mt-2 text-xs text-[#5C5C5C] max-w-xs leading-relaxed">
                     Tap the heart icon on any watch to keep a personal shortlist
                     for your visit to Al Hudaiba Mall.
                   </p>
@@ -297,7 +309,7 @@ export function StoreDrawers() {
                 wishlistProducts.map((product) => (
                   <div
                     key={product.id}
-                    className="flex gap-4 bg-white p-3.5 border border-[#E4DFD5]"
+                    className="flex gap-3.5 sm:gap-4 bg-white p-3.5 border border-[#E4DFD5]"
                   >
                     <Link
                       href={`/products/${product.slug}`}
@@ -313,12 +325,12 @@ export function StoreDrawers() {
                       />
                     </Link>
 
-                    <div className="flex-1 flex flex-col justify-between">
+                    <div className="flex-1 flex flex-col justify-between min-w-0">
                       <div className="flex justify-between gap-2">
                         <Link
                           href={`/products/${product.slug}`}
                           onClick={closeWishlist}
-                          className="font-serif text-base leading-snug hover:text-[#9c7e47]"
+                          className="font-serif text-base leading-snug hover:text-[#856834] line-clamp-2"
                         >
                           {product.name}
                         </Link>
@@ -326,20 +338,20 @@ export function StoreDrawers() {
                           type="button"
                           onClick={() => toggleWishlist(product.id)}
                           aria-label={`Remove ${product.name} from wishlist`}
-                          className="text-[#929292] hover:text-[#101010] p-1 cursor-pointer"
+                          className="text-[#666666] hover:text-[#101010] h-10 w-10 -mr-2 -mt-1.5 flex items-center justify-center shrink-0 cursor-pointer"
                         >
-                          <X className="h-3.5 w-3.5" />
+                          <X className="h-4 w-4" />
                         </button>
                       </div>
 
-                      <div className="flex items-center justify-between mt-3">
-                        <span className="text-sm font-semibold">
+                      <div className="flex items-center justify-between gap-2 mt-3">
+                        <span className="text-sm font-semibold whitespace-nowrap">
                           {formatAed(product.priceAed)}
                         </span>
                         <button
                           type="button"
                           onClick={() => addToCart(product.id, 1, true)}
-                          className="px-3 py-1.5 bg-[#101010] text-[#F7F5F0] text-[10px] uppercase tracking-[0.18em] hover:bg-[#1C1C1C] cursor-pointer"
+                          className="min-h-[40px] px-3.5 bg-[#101010] text-[#F7F5F0] text-[10px] uppercase tracking-[0.16em] hover:bg-[#1C1C1C] cursor-pointer whitespace-nowrap"
                         >
                           Move to Bag
                         </button>
@@ -350,11 +362,11 @@ export function StoreDrawers() {
               )}
             </div>
 
-            <div className="p-6 bg-white border-t border-[#E4DFD5]">
+            <div className="p-5 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-white border-t border-[#E4DFD5]">
               <Link
                 href="/wishlist"
                 onClick={closeWishlist}
-                className="w-full h-11 border border-[#101010] text-[#101010] text-[10px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 hover:bg-[#101010] hover:text-[#F7F5F0] transition-colors"
+                className="w-full min-h-[46px] border border-[#101010] text-[#101010] text-[10px] uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 hover:bg-[#101010] hover:text-[#F7F5F0] transition-colors"
               >
                 Open Full Wishlist Page
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -367,39 +379,50 @@ export function StoreDrawers() {
       {/* Search Overlay */}
       {isSearchOpen && (
         <div
-          className="fixed inset-0 z-50 bg-[#101010]/80 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-4"
+          className="fixed inset-0 z-50 bg-[#101010]/80 backdrop-blur-md flex items-start justify-center pt-[max(1rem,env(safe-area-inset-top))] sm:pt-20 pb-4 px-3 sm:px-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Search Catalogue"
           onClick={closeSearch}
         >
           <div
-            className="w-full max-w-3xl bg-[#F7F5F0] border border-[#C6A66B]/40 shadow-2xl p-6 sm:p-8"
+            className="w-full max-w-3xl bg-[#F7F5F0] border border-[#C6A66B]/40 shadow-2xl p-4 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#101010] pb-3 gap-3">
+            <div className="flex items-center justify-between border-b border-[#101010] pb-2.5 gap-2.5">
               <Search className="h-5 w-5 text-[#C6A66B] shrink-0" />
               <input
+                ref={searchInputRef}
                 type="search"
-                autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search watches by style, dial, case size, or SKU..."
-                className="w-full bg-transparent text-base sm:text-lg text-[#101010] placeholder:text-[#929292] focus:outline-none"
+                aria-label="Search watches by style, dial, case size, or SKU"
+                className="w-full min-h-[40px] bg-transparent text-base sm:text-lg text-[#101010] placeholder:text-[#666666] focus:outline-none"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search text"
+                  className="h-10 px-2 text-[10px] uppercase tracking-[0.16em] text-[#666666] hover:text-[#101010] cursor-pointer shrink-0"
+                >
+                  Clear
+                </button>
+              )}
               <button
                 type="button"
                 onClick={closeSearch}
                 aria-label="Close search"
-                className="p-1.5 hover:text-[#C6A66B] cursor-pointer"
+                className="h-11 w-11 flex items-center justify-center hover:text-[#C6A66B] cursor-pointer shrink-0"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="mt-6">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-[#929292]">
+            <div className="mt-5 sm:mt-6">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#666666]">
                   {query.trim()
                     ? `Matching Showcase Results (${searchResults.length})`
                     : "Suggested Showcase Pieces"}
@@ -411,25 +434,25 @@ export function StoreDrawers() {
                       : ""
                   }`}
                   onClick={closeSearch}
-                  className="text-[10px] uppercase tracking-[0.2em] text-[#101010] border-b border-[#C6A66B]"
+                  className="min-h-[36px] inline-flex items-center text-[10px] uppercase tracking-[0.2em] text-[#101010] border-b border-[#C6A66B] shrink-0"
                 >
                   View All in Shop
                 </Link>
               </div>
 
               {searchResults.length === 0 ? (
-                <p className="py-8 text-center text-sm text-[#666666]">
+                <p className="py-8 text-center text-sm text-[#5C5C5C]">
                   No showcase pieces matched &ldquo;{query}&rdquo;. Try searching
                   for Dress, Diver, GMT, or Ivory.
                 </p>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[52vh] overflow-y-auto tbf-scroll">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[55dvh] overflow-y-auto tbf-scroll">
                   {searchResults.map((item) => (
                     <Link
                       key={item.id}
                       href={`/products/${item.slug}`}
                       onClick={closeSearch}
-                      className="flex items-center gap-3.5 bg-white p-3 border border-[#E4DFD5] hover:border-[#C6A66B] transition-colors"
+                      className="flex items-center gap-3.5 bg-white p-3 border border-[#E4DFD5] hover:border-[#C6A66B] transition-colors min-h-[76px]"
                     >
                       <div className="relative w-14 h-18 bg-[#F7F5F0] shrink-0 overflow-hidden">
                         <Image
@@ -441,7 +464,7 @@ export function StoreDrawers() {
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[10px] uppercase tracking-[0.18em] text-[#929292]">
+                        <p className="text-[10px] uppercase tracking-[0.16em] text-[#666666] truncate">
                           {item.style} · {item.specs.caseDiameter}
                         </p>
                         <p className="font-serif text-base text-[#101010] truncate">
@@ -465,7 +488,7 @@ export function StoreDrawers() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 bg-[#101010] text-[#F7F5F0] border border-[#C6A66B]/60 px-5 py-3 text-xs tracking-wide shadow-xl"
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] inset-x-4 sm:inset-x-auto sm:right-6 sm:max-w-sm z-50 bg-[#101010] text-[#F7F5F0] border border-[#C6A66B]/60 px-4 sm:px-5 py-3 text-xs tracking-wide shadow-xl"
         >
           <span className="inline-block h-1.5 w-1.5 bg-[#C6A66B] mr-2.5 align-middle" />
           {toastMessage}
@@ -474,4 +497,3 @@ export function StoreDrawers() {
     </>
   );
 }
-
