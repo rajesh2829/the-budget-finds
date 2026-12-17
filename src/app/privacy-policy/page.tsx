@@ -8,12 +8,14 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#F7F5F0] py-14 sm:py-20">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 bg-white border border-[#E4DFD5] p-8 sm:p-12 space-y-6">
-        <p className="text-[10px] uppercase tracking-[0.26em] text-[#9c7e47]">
+    <div className="bg-[#F7F5F0] py-10 sm:py-16 lg:py-20 px-4">
+      <div className="max-w-3xl mx-auto bg-white border border-[#E4DFD5] p-5 sm:p-8 md:p-12 space-y-6">
+        <p className="text-[10px] uppercase tracking-[0.26em] text-[#856834]">
           Legal &amp; Governance
         </p>
-        <h1 className="font-serif text-4xl text-[#101010]">Privacy Policy</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl text-[#101010]">
+          Privacy Policy
+        </h1>
         <p className="text-sm text-[#4A4A4A] leading-relaxed">
           {BUSINESS_INFO.displayName} ({BUSINESS_INFO.fullAddress}) respects
           your privacy. This website stores your Shopping Bag and Wishlist

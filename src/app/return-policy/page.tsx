@@ -8,12 +8,14 @@ export const metadata: Metadata = {
 
 export default function ReturnPolicyPage() {
   return (
-    <div className="bg-[#F7F5F0] py-14 sm:py-20">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 bg-white border border-[#E4DFD5] p-8 sm:p-12 space-y-6">
-        <p className="text-[10px] uppercase tracking-[0.26em] text-[#9c7e47]">
+    <div className="bg-[#F7F5F0] py-10 sm:py-16 lg:py-20 px-4">
+      <div className="max-w-3xl mx-auto bg-white border border-[#E4DFD5] p-5 sm:p-8 md:p-12 space-y-6">
+        <p className="text-[10px] uppercase tracking-[0.26em] text-[#856834]">
           Store Policies
         </p>
-        <h1 className="font-serif text-4xl text-[#101010]">Return Policy</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl text-[#101010]">
+          Return Policy
+        </h1>
         <p className="text-sm text-[#4A4A4A] leading-relaxed">
           At {BUSINESS_INFO.displayName}, we want every customer visiting our{" "}
           {BUSINESS_INFO.addressLine1} store to feel confident in their
@@ -33,9 +35,9 @@ export default function ReturnPolicyPage() {
             2. In-Store Inspection
           </h2>
           <p>
-            We encourage Dubai visitors to inspect bracelet sizing, dial
-            finish, and movement operation in person at{" "}
-            {BUSINESS_INFO.fullAddress} before completing purchase.
+            We encourage Dubai visitors to inspect bracelet sizing, dial finish,
+            and movement operation in person at {BUSINESS_INFO.fullAddress}{" "}
+            before completing purchase.
           </p>
           <h2 className="font-serif text-2xl text-[#101010] pt-2">
             3. Need Assistance?
@@ -49,4 +51,3 @@ export default function ReturnPolicyPage() {
     </div>
   );
 }
-

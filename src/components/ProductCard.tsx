@@ -17,9 +17,9 @@ export function ProductCard({ product }: ProductCardProps) {
   const wishlisted = isWishlisted(product.id);
 
   return (
-    <article className="group flex flex-col bg-white border border-[#E4DFD5] transition-all duration-500 hover:border-[#C6A66B]/60 hover:shadow-[0_18px_42px_-24px_rgba(16,16,16,0.28)]">
+    <article className="group flex flex-col h-full bg-white border border-[#E4DFD5] transition-all duration-500 hover:border-[#C6A66B]/60 hover:shadow-[0_18px_42px_-24px_rgba(16,16,16,0.28)]">
       {/* Studio Image Canvas */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F7F5F0]">
+      <div className="relative aspect-[4/5] sm:aspect-[3/4] w-full overflow-hidden bg-[#F7F5F0]">
         <Link
           href={`/products/${product.slug}`}
           className="block h-full w-full"
@@ -29,19 +29,19 @@ export function ProductCard({ product }: ProductCardProps) {
             src={product.images[0]}
             alt={product.name}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            sizes="(max-width: 359px) 100vw, (max-width: 1023px) 50vw, 25vw"
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </Link>
 
         {/* Subtle Showcase Badge */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
-          <span className="inline-block bg-[#101010]/85 backdrop-blur-sm text-[#F7F5F0] text-[9px] uppercase tracking-[0.2em] px-2.5 py-1">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1.5 pointer-events-none max-w-[calc(100%-3.75rem)]">
+          <span className="inline-block bg-[#101010]/85 backdrop-blur-sm text-[#F7F5F0] text-[8px] sm:text-[9px] uppercase tracking-[0.16em] sm:tracking-[0.2em] px-2 py-1 truncate">
             {product.style} · Demo
           </span>
         </div>
 
-        {/* Wishlist Action */}
+        {/* Wishlist Action — 44x44 touch target */}
         <button
           type="button"
           onClick={() => toggleWishlist(product.id)}
@@ -50,10 +50,10 @@ export function ProductCard({ product }: ProductCardProps) {
               ? `Remove ${product.name} from wishlist`
               : `Save ${product.name} to wishlist`
           }
-          className={`absolute top-3 right-3 h-9 w-9 flex items-center justify-center border transition-all duration-300 ${
+          className={`absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 h-11 w-11 flex items-center justify-center border transition-all duration-300 cursor-pointer ${
             wishlisted
               ? "bg-[#101010] border-[#101010] text-[#C6A66B]"
-              : "bg-white/90 backdrop-blur-sm border-[#E4DFD5] text-[#101010] hover:border-[#101010]"
+              : "bg-white/92 backdrop-blur-sm border-[#E4DFD5] text-[#101010] hover:border-[#101010]"
           }`}
         >
           <Heart
@@ -63,8 +63,8 @@ export function ProductCard({ product }: ProductCardProps) {
           />
         </button>
 
-        {/* Quick View & Add to Bag Hover Bar */}
-        <div className="absolute inset-x-3 bottom-3 flex items-center gap-2 opacity-100 lg:opacity-0 lg:translate-y-2 transition-all duration-300 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
+        {/* Desktop Hover Bar (lg+); touch devices use the clean card footer actions below */}
+        <div className="hidden lg:flex absolute inset-x-3 bottom-3 items-center gap-2 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0">
           <button
             type="button"
             onClick={() => openQuickView(product)}
@@ -85,39 +85,60 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Product Info */}
-      <div className="p-5 flex flex-col flex-1 justify-between gap-3">
-        <div>
-          <p className="text-[10px] uppercase tracking-[0.22em] text-[#929292] font-medium">
+      <div className="p-3 min-[375px]:p-3.5 sm:p-5 flex flex-col flex-1 justify-between gap-2.5 sm:gap-3 min-w-0">
+        <div className="min-w-0">
+          <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#666666] font-medium truncate">
             {product.brandLine} · {product.specs.caseDiameter}
           </p>
-          <Link href={`/products/${product.slug}`} className="block mt-1.5">
-            <h3 className="font-serif text-lg leading-snug text-[#101010] group-hover:text-[#9c7e47] transition-colors">
+          <Link href={`/products/${product.slug}`} className="block mt-1 sm:mt-1.5">
+            <h3 className="font-serif text-[15px] min-[375px]:text-base sm:text-lg leading-snug text-[#101010] group-hover:text-[#856834] transition-colors line-clamp-2">
               {product.name}
             </h3>
           </Link>
-          <p className="mt-1.5 text-xs text-[#616161] line-clamp-2 leading-relaxed">
+          <p className="hidden sm:line-clamp-2 mt-1.5 text-xs text-[#5C5C5C] leading-relaxed">
             {product.shortDescription}
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#F0ECE3] flex items-center justify-between">
-          <div>
-            <span className="text-sm font-semibold tracking-wide text-[#101010]">
-              {formatAed(product.priceAed)}
-            </span>
-            <span className="block text-[10px] text-[#929292]">
-              Est. Showcase Price
-            </span>
+        <div className="space-y-2.5">
+          <div className="pt-2.5 sm:pt-3 border-t border-[#F0ECE3] flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <span className="text-xs min-[375px]:text-sm font-semibold tracking-wide text-[#101010] whitespace-nowrap block">
+                {formatAed(product.priceAed)}
+              </span>
+              <span className="block text-[9px] sm:text-[10px] text-[#666666] truncate">
+                Est. Showcase Price
+              </span>
+            </div>
+            <Link
+              href={`/products/${product.slug}`}
+              className="text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#101010] border-b border-[#C6A66B] py-1 hover:text-[#856834] transition-colors shrink-0"
+            >
+              Details
+            </Link>
           </div>
-          <Link
-            href={`/products/${product.slug}`}
-            className="text-[10px] uppercase tracking-[0.2em] text-[#101010] border-b border-[#C6A66B] pb-0.5 hover:text-[#C6A66B] transition-colors"
-          >
-            Details
-          </Link>
+
+          {/* Mobile & Tablet Touch Action Bar (hidden on lg where hover overlay activates) */}
+          <div className="flex lg:hidden items-center gap-1.5 pt-0.5">
+            <button
+              type="button"
+              onClick={() => addToCart(product.id, 1, true)}
+              className="flex-1 min-h-[40px] px-2.5 bg-[#101010] text-[#F7F5F0] text-[9.5px] min-[375px]:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] font-medium flex items-center justify-center gap-1.5 hover:bg-[#1C1C1C] transition-colors cursor-pointer"
+            >
+              <ShoppingBag className="h-3.5 w-3.5 text-[#C6A66B] shrink-0" strokeWidth={1.6} />
+              <span className="truncate">Add to Bag</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openQuickView(product)}
+              aria-label={`Quick view ${product.name}`}
+              className="h-10 w-10 shrink-0 bg-[#F7F5F0] border border-[#E4DFD5] text-[#101010] flex items-center justify-center hover:border-[#101010] transition-colors cursor-pointer"
+            >
+              <Eye className="h-4 w-4" strokeWidth={1.6} />
+            </button>
+          </div>
         </div>
       </div>
     </article>
   );
 }
-
