@@ -1,0 +1,10 @@
+.venv/
+Images/
+Videos/
+Metadata/
+cookies.txt
+*.session
+session-*
+failed_items.txt
+download_summary.json
+__pycache__/

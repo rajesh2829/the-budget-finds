@@ -16,7 +16,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <BrandLogo tone="light" />
+            <BrandLogo tone="light" size="footer" />
             <p className="text-sm text-[#A3A3A3] leading-relaxed max-w-sm">
               {BUSINESS_INFO.tagline} A Dubai watch retail destination curated
               for discerning style at accessible AED price points.

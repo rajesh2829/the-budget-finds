@@ -40,9 +40,9 @@ export function BestSellersSection() {
           </div>
         </Reveal>
 
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {bestSellers.map((product, idx) => (
-            <Reveal key={product.id} delayMs={idx * 60} className="h-full">
+            <Reveal key={product.id} delayMs={idx * 60} className="h-full min-w-0">
               <ProductCard product={product} />
             </Reveal>
           ))}

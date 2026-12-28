@@ -14,7 +14,7 @@ export const BUSINESS_INFO = {
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Al+Hudaiba+Mall+Al+Mina+Street+Al+Hudaiba+Dubai+UAE",
   currency: "AED",
-  instagramUrl: "https://www.instagram.com/",
+  instagramUrl: "https://www.instagram.com/thebudgetfindsuae/",
   instagramHandle: "@thebudgetfinds.dubai",
 } as const;
 

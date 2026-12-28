@@ -118,7 +118,7 @@ export function Header() {
             {/* Brand Logo */}
             <BrandLogo
               tone={darkOverHero ? "light" : "dark"}
-              hideEmblemOnTiny
+              eager
             />
           </div>
 
@@ -214,7 +214,7 @@ export function Header() {
           >
             <div>
               <div className="flex items-center justify-between pb-5 border-b border-[#282828]">
-                <BrandLogo tone="light" compact />
+                <BrandLogo tone="light" compact eager />
                 <button
                   type="button"
                   onClick={closeMobile}
