@@ -291,7 +291,7 @@ export function ProductDetailClient({
                 View All
               </Link>
             </div>
-            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {relatedProducts.map((item) => (
                 <ProductCard key={item.id} product={item} />
               ))}

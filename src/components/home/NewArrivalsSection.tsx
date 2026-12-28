@@ -78,22 +78,22 @@ export function NewArrivalsSection() {
                   {leadPiece.description}
                 </p>
 
-                <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <div className="pt-2 flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => addToCart(leadPiece.id, 1, true)}
-                    className="flex-1 sm:flex-none min-h-[44px] px-5 sm:px-6 bg-[#C6A66B] text-[#101010] text-[10px] uppercase tracking-[0.2em] font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#d4b67d] transition-colors cursor-pointer"
+                    className="flex-1 sm:flex-none min-w-0 min-h-[44px] px-4 sm:px-6 bg-[#C6A66B] text-[#101010] text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#d4b67d] transition-colors cursor-pointer"
                   >
                     <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
-                    Add to Bag
+                    <span className="truncate whitespace-nowrap">Add to Bag</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => openQuickView(leadPiece)}
-                    className="min-h-[44px] px-4 sm:px-5 border border-white/25 text-[#F7F5F0] text-[10px] uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 hover:border-[#C6A66B] transition-colors cursor-pointer"
+                    className="min-w-0 min-h-[44px] px-3.5 sm:px-5 border border-white/25 text-[#F7F5F0] text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] inline-flex items-center justify-center gap-1.5 sm:gap-2 hover:border-[#C6A66B] transition-colors cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5 shrink-0" />
-                    Quick View
+                    <span className="whitespace-nowrap">Quick View</span>
                   </button>
                   <button
                     type="button"
@@ -168,18 +168,18 @@ export function NewArrivalsSection() {
                         <span className="text-sm font-semibold text-[#101010] whitespace-nowrap">
                           {formatAed(piece.priceAed)}
                         </span>
-                        <div className="flex items-center gap-2 w-full sm:w-auto">
+                        <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
                           <button
                             type="button"
                             onClick={() => openQuickView(piece)}
-                            className="flex-1 sm:flex-none min-h-[42px] px-3.5 border border-[#101010]/20 bg-white text-[10px] uppercase tracking-[0.18em] hover:border-[#101010] transition-colors cursor-pointer"
+                            className="flex-1 sm:flex-none min-w-0 min-h-[42px] px-2.5 sm:px-3.5 border border-[#101010]/20 bg-white text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] whitespace-nowrap hover:border-[#101010] transition-colors cursor-pointer"
                           >
                             Quick View
                           </button>
                           <button
                             type="button"
                             onClick={() => addToCart(piece.id, 1, true)}
-                            className="flex-1 sm:flex-none min-h-[42px] px-4 bg-[#101010] text-[#F7F5F0] text-[10px] uppercase tracking-[0.18em] hover:bg-[#1C1C1C] transition-colors cursor-pointer"
+                            className="flex-1 sm:flex-none min-w-0 min-h-[42px] px-2.5 sm:px-4 bg-[#101010] text-[#F7F5F0] text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] whitespace-nowrap hover:bg-[#1C1C1C] transition-colors cursor-pointer"
                           >
                             Add to Bag
                           </button>

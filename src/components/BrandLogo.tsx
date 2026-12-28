@@ -1,130 +1,98 @@
+import { useId } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 interface BrandLogoProps {
   tone?: "dark" | "light";
   compact?: boolean;
-  hideEmblemOnTiny?: boolean;
+  size?: "header" | "compact" | "footer";
+  eager?: boolean;
   className?: string;
 }
+
+const SIZE_CLASSES: Record<"header" | "compact" | "footer", string> = {
+  header: "h-11 min-[375px]:h-12 sm:h-[54px] w-auto",
+  compact: "h-12 w-auto",
+  footer: "h-16 sm:h-[76px] lg:h-[84px] w-auto",
+};
 
 export function BrandLogo({
   tone = "dark",
   compact = false,
-  hideEmblemOnTiny = false,
+  size,
+  eager = false,
   className = "",
 }: BrandLogoProps) {
-  const textColor = tone === "light" ? "text-[#F7F5F0]" : "text-[#101010]";
-  const subColor = tone === "light" ? "text-[#C6A66B]" : "text-[#666666]";
-  const strokeColor = tone === "light" ? "#C6A66B" : "#101010";
-  const accentColor = "#C6A66B";
+  const rawId = useId();
+  const filterId = `tbf-logo-light-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const resolvedSize = size ?? (compact ? "compact" : "header");
+  const isLightInk = tone === "light";
 
   return (
     <Link
       href="/"
       aria-label="The Budget Finds — Home"
-      className={`group inline-flex items-center gap-2 sm:gap-3 select-none min-w-0 shrink-0 ${className}`}
+      className={`inline-flex items-center select-none shrink-0 leading-none ${className}`}
     >
-      {/* Minimalist Horological Dial Emblem */}
-      <svg
-        width={compact ? 26 : 34}
-        height={compact ? 26 : 34}
-        viewBox="0 0 36 36"
-        fill="none"
-        aria-hidden="true"
-        className={`shrink-0 transition-transform duration-500 group-hover:rotate-12 ${
-          hideEmblemOnTiny
-            ? "hidden min-[360px]:block w-6 h-6 sm:w-[34px] sm:h-[34px]"
-            : compact
-              ? "w-[26px] h-[26px]"
-              : "w-7 h-7 sm:w-[34px] sm:h-[34px]"
-        }`}
-      >
-        <circle
-          cx="18"
-          cy="18"
-          r="15.5"
-          stroke={strokeColor}
-          strokeWidth="1.15"
-        />
-        <circle
-          cx="18"
-          cy="18"
-          r="12.5"
-          stroke={accentColor}
-          strokeWidth="0.65"
-          strokeOpacity="0.7"
-        />
-        {/* 12, 3, 6, 9 indices */}
-        <line
-          x1="18"
-          y1="3.5"
-          x2="18"
-          y2="6.2"
-          stroke={accentColor}
-          strokeWidth="1.2"
-        />
-        <line
-          x1="32.5"
-          y1="18"
-          x2="29.8"
-          y2="18"
-          stroke={accentColor}
-          strokeWidth="1.2"
-        />
-        <line
-          x1="18"
-          y1="32.5"
-          x2="18"
-          y2="29.8"
-          stroke={accentColor}
-          strokeWidth="1.2"
-        />
-        <line
-          x1="3.5"
-          y1="18"
-          x2="6.2"
-          y2="18"
-          stroke={accentColor}
-          strokeWidth="1.2"
-        />
-        {/* Hands at 10:10 */}
-        <line
-          x1="18"
-          y1="18"
-          x2="13.2"
-          y2="12.5"
-          stroke={strokeColor}
-          strokeWidth="1.25"
-          strokeLinecap="square"
-        />
-        <line
-          x1="18"
-          y1="18"
-          x2="24.2"
-          y2="13.5"
-          stroke={accentColor}
-          strokeWidth="1.1"
-          strokeLinecap="square"
-        />
-        <circle cx="18" cy="18" r="1.4" fill={accentColor} />
-      </svg>
-
-      <div className="flex flex-col leading-none min-w-0">
-        <span
-          className={`font-serif uppercase font-medium whitespace-nowrap ${
-            compact
-              ? "text-[15px] sm:text-lg tracking-[0.14em] sm:tracking-[0.18em]"
-              : "text-[13px] min-[375px]:text-[15px] sm:text-xl tracking-[0.11em] min-[375px]:tracking-[0.14em] sm:tracking-[0.18em]"
-          } ${textColor}`}
+      {isLightInk && (
+        <svg
+          width="0"
+          height="0"
+          aria-hidden="true"
+          focusable="false"
+          className="absolute w-0 h-0 overflow-hidden pointer-events-none"
         >
-          The Budget Finds
-        </span>
-        <span
-          className={`text-[8px] min-[375px]:text-[9px] sm:text-[10px] tracking-[0.22em] min-[375px]:tracking-[0.26em] sm:tracking-[0.34em] uppercase mt-1 font-medium whitespace-nowrap ${subColor}`}
-        >
-          Dubai · Timepieces
-        </span>
-      </div>
+          <defs>
+            <filter
+              id={filterId}
+              colorInterpolationFilters="sRGB"
+              x="0%"
+              y="0%"
+              width="100%"
+              height="100%"
+            >
+              {/* Select dark neutral ink (black T, frame, text) while excluding green & yellow */}
+              <feColorMatrix
+                in="SourceGraphic"
+                type="matrix"
+                values="0 0 0 0 0
+                        0 0 0 0 0
+                        0 0 0 0 0
+                        -1.2 -1.6 -1.2 0 1"
+                result="darkWeight"
+              />
+              <feComponentTransfer in="darkWeight" result="darkMaskRaw">
+                <feFuncA type="table" tableValues="0 0 0 0.2 0.85 1 1" />
+              </feComponentTransfer>
+              {/* Preserve exact anti-aliased alpha from original PNG */}
+              <feComposite
+                in="darkMaskRaw"
+                in2="SourceAlpha"
+                operator="in"
+                result="darkMask"
+              />
+              <feFlood floodColor="#F7F5F0" result="ivory" />
+              <feComposite
+                in="ivory"
+                in2="darkMask"
+                operator="in"
+                result="ivoryInk"
+              />
+              <feComposite in="ivoryInk" in2="SourceGraphic" operator="over" />
+            </filter>
+          </defs>
+        </svg>
+      )}
+      <Image
+        src="/images/logo2.png"
+        alt="The Budget Finds"
+        width={457}
+        height={265}
+        unoptimized
+        loading={eager ? "eager" : undefined}
+        className={`${SIZE_CLASSES[resolvedSize]} object-contain block`}
+        style={isLightInk ? { filter: `url(#${filterId})` } : undefined}
+      />
     </Link>
   );
 }
